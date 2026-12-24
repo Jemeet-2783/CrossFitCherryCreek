@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Train hard in Cherry Creek.</h1>
+<p>Coached classes, simple booking and progress you can track.</p>
+{% if not user.is_authenticated %}<a class="button" href="{% url 'accounts:register' %}">Join the gym</a>{% endif %}
+{% endblock %}
