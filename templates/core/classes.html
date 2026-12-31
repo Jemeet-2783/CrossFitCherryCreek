@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Class Information{% endblock %}
+{% block content %}
+<h1>Class information</h1>
+<ul>{% for item in classes %}
+  <li><strong>{{ item.program.name }}</strong>: {{ item.days }}, {{ item.start_time|time:"g:i A" }} ({{ item.duration_minutes }} min)</li>
+{% empty %}<li>The timetable is coming soon.</li>{% endfor %}</ul>
+<p><a class="button" href="{% url 'reservations:home' %}">Reserve a class</a></p>
+{% endblock %}

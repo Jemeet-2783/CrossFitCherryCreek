@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<h1>Contact us</h1>
+<p>Questions about membership or classes? Get in touch.</p>
+<p>Address: Cherry Creek, Denver, Colorado<br>Phone: (303) 555-0142<br>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+<p>Hours: Mon–Fri 6 am – 9 pm, Sat 8 am – 2 pm, Sunday closed</p>
+<p>{% if not user.is_authenticated %}<a class="button" href="{% url 'accounts:register' %}">Become a member</a>{% endif %}</p>
+{% endblock %}

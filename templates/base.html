@@ -10,7 +10,13 @@
   <header>
     <a class="brand" href="{% url 'core:home' %}">CrossFit Cherry Creek</a>
     <nav>
+      <a href="{% url 'core:home' %}">Home</a>
       <a href="{% url 'core:about' %}">About</a>
+      <a href="{% url 'core:programs' %}">Programs</a>
+      <a href="{% url 'core:classes' %}">Classes</a>
+      <a href="{% url 'core:trainers' %}">Trainers</a>
+      <a href="{% url 'core:contact' %}">Contact</a>
+      <a href="{% url 'reservations:home' %}">Reserve</a>
       {% if user.is_authenticated %}
         <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
         <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button>Log out</button></form>
@@ -21,5 +27,11 @@
     </nav>
   </header>
   <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <p>CrossFit Cherry Creek</p>
+    <p><small>Internship demo: contact details- 987-654-3210  email: info@crossfitcherrycreek.com   Text and artwork are examples.</small></p>
+    <p>Mon–Fri 6 am – 9 pm, Sat 8 am – 2 pm</p>
+    <p><a href="{% url 'core:contact' %}">Contact us</a></p>
+  </footer>
 </body>
 </html>

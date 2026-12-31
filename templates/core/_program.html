@@ -1,0 +1,6 @@
+{% load static %}
+<article>
+  <img src="{% if program.image %}{{ program.image.url }}{% else %}{% static 'images/program.svg' %}{% endif %}" alt="{{ program.name }}">
+  <h3>{{ program.name }}</h3>
+  <p>{{ program.description }}</p>
+</article>

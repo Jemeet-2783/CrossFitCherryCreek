@@ -1,6 +1,12 @@
 {% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
 {% block content %}
 <h1>Train hard in Cherry Creek.</h1>
-<p>Coached classes, simple booking and progress you can track.</p>
-{% if not user.is_authenticated %}<a class="button" href="{% url 'accounts:register' %}">Join the gym</a>{% endif %}
+<p>Coached classes for every fitness level.</p>
+<img src="{% static 'images/hero.svg' %}" alt="Illustration of an athlete lifting a barbell">
+<p>{% if not user.is_authenticated %}<a class="button" href="{% url 'accounts:register' %}">Become a member</a>{% endif %}
+   <a class="button" href="{% url 'reservations:home' %}">Reserve a class</a></p>
+<h2>Popular programs</h2>
+<div class="grid">{% for program in programs %}{% include "core/_program.html" %}{% empty %}<p>Programs coming soon.</p>{% endfor %}</div>
 {% endblock %}

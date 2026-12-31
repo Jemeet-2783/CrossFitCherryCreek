@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Trainers{% endblock %}
+{% block content %}
+<h1>Meet our trainers</h1>
+<div class="grid">{% for trainer in trainers %}
+  <article>
+    <img src="{% if trainer.photo %}{{ trainer.photo.url }}{% else %}{% static 'images/trainer.svg' %}{% endif %}" alt="{{ trainer.name }}">
+    <h2>{{ trainer.name }}</h2>
+    <p>{{ trainer.introduction }}</p>
+  </article>
+{% empty %}<p>Trainer introductions are coming soon.</p>{% endfor %}</div>
+{% endblock %}

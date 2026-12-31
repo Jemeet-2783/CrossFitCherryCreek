@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fitness Programs{% endblock %}
+{% block content %}
+<h1>Fitness programs</h1>
+<div class="grid">{% for program in programs %}{% include "core/_program.html" %}{% empty %}<p>Programs coming soon.</p>{% endfor %}</div>
+<p>{% if not user.is_authenticated %}<a class="button" href="{% url 'accounts:register' %}">Become a member</a>{% endif %}</p>
+{% endblock %}
